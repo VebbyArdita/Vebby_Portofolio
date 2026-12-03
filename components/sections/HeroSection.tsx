@@ -1,172 +1,119 @@
 "use client";
 
-import { useState } from "react";
-import {
-  GraduationCap,
-  MapPin,
-  Award,
-  ArrowDownRight,
-  Terminal,
-  User,
-} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDownRight, Award, GraduationCap, MapPin } from "lucide-react";
 import { profileData } from "@/lib/data";
 
+const BIG_NAME = "VEBBY";
 const floatingBadges = [
-  { label: "C#", bg: "bg-blue-600", pos: "top-3 left-3 -rotate-6" },
-  { label: "Unity", bg: "bg-slate-900", pos: "top-3 right-3 rotate-6" },
-  { label: "Excel", bg: "bg-emerald-600", pos: "bottom-16 left-2 rotate-3" },
-  {
-    label: "JS",
-    bg: "bg-amber-500 text-slate-950",
-    pos: "bottom-16 right-2 -rotate-3",
-  },
+  { label: "C#", pos: "left-0 top-[12%]" },
+  { label: "Unity", pos: "right-0 top-[22%]" },
+  { label: "Excel", pos: "left-2 top-[52%]" },
+  { label: "JS", pos: "right-3 top-[62%]" },
 ];
 
 export default function HeroSection() {
+  const imgRef = useRef<HTMLImageElement>(null);
   const [imgError, setImgError] = useState(false);
+
+  // Cek ulang kalau gambar sudah gagal dimuat sebelum React aktif
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) setImgError(true);
+  }, []);
 
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-gradient-to-b from-[#1E5B79] via-[#194E68] to-[#133D52] text-white"
+      className="relative isolate overflow-hidden bg-gradient-to-br from-[#7A1F35] via-[#541124] to-[#160308] pt-24 text-white"
     >
-      {/* Subtle grid background */}
+      {/* Nama besar bergaris di belakang */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-10"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.6) 1px, transparent 0)",
-          backgroundSize: "28px 28px",
-        }}
-      />
+        aria-hidden="true"
+        className="hero-outline pointer-events-none absolute inset-x-0 top-20 -z-10 select-none text-center text-[27vw] font-extrabold leading-none tracking-tighter"
+      >
+        {BIG_NAME}
+      </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
-        {/* Top Tagline */}
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-sky-100 backdrop-blur-sm">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>{profileData.availability}</span>
+      <div className="mx-auto grid max-w-6xl items-end gap-8 px-4 sm:px-6 lg:min-h-[calc(100vh-6rem)] lg:grid-cols-12">
+        <div className="hero-rise self-center py-8 lg:col-span-7">
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-1.5 text-xs">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-white" />
+            {profileData.availability}
+          </p>
+          <h1 className="hero-name mt-6 text-5xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-7xl">
+            Vebby
+            <br />
+            Ardita
+            <br />
+            Manalu
+          </h1>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+            {profileData.summary}
+          </p>
+
+          <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5">
+              <Award className="h-4 w-4" /> BNSP Junior Web Developer
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5">
+              <GraduationCap className="h-4 w-4" /> GPA{" "}
+              {profileData.education.gpa} -{" "}
+              {profileData.education.university}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5">
+              <MapPin className="h-4 w-4" /> {profileData.location}
+            </span>
+          </div>
+
+          <div className="no-print mt-6 flex flex-wrap gap-3">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-[#541124] transition hover:-translate-y-0.5"
+            >
+              Explore My Work <ArrowDownRight className="h-4 w-4" />
+            </a>
+            <a
+              href="#contact"
+              className="rounded-full border border-white/30 px-5 py-3 text-sm font-bold transition hover:bg-white/10"
+            >
+              Let&apos;s Talk
+            </a>
+          </div>
+
+          {/* Terminal dengan efek mengetik */}
+          <div className="mt-6 max-w-xs rounded-xl bg-black/70 p-3 font-mono text-xs">
+            <p className="hero-type">$ build EcoSort --webgl</p>
+            <p className="hero-done text-rose-200">✓ build complete</p>
+          </div>
         </div>
 
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          {/* Left Content */}
-          <div className="lg:col-span-7 space-y-6">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-sky-200">
-                Information Systems Portfolio
-              </p>
-              <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-                Hello, I&apos;m <br />
-                <span className="text-[#FACC15]">{profileData.shortName}</span>
-              </h1>
-              <p className="mt-3 text-lg font-semibold text-sky-100 sm:text-xl">
-                {profileData.headline}
-              </p>
+        {/* Foto */}
+        <div className="hero-portrait relative flex justify-center self-end lg:col-span-5">
+          {!imgError ? (
+            <div className="hero-frame w-full max-w-sm overflow-hidden rounded-t-full">
+              <img
+                ref={imgRef}
+                src={profileData.profilePhoto}
+                alt={profileData.name}
+                onError={() => setImgError(true)}
+                className="hero-photo h-[60vh] w-full object-cover object-top lg:h-[75vh]"
+              />
             </div>
-
-            <p className="max-w-2xl text-sm leading-relaxed text-sky-100/90 sm:text-base">
-              {profileData.summary}
-            </p>
-
-            {/* Quick Badges */}
-            <div className="flex flex-wrap gap-2.5 text-xs font-semibold">
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-white border border-white/15">
-                <Award className="h-4 w-4 text-[#FACC15]" />
-                BNSP Junior Web Developer
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-white border border-white/15">
-                <GraduationCap className="h-4 w-4 text-sky-300" />
-                IPK 3.96 • Unsrat
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-white border border-white/15">
-                <MapPin className="h-4 w-4 text-rose-300" />
-                {profileData.location}
-              </span>
+          ) : (
+            <div className="hero-photo flex h-[60vh] w-full max-w-sm items-center justify-center rounded-t-full border border-white/20 bg-white/10 px-6 text-center font-mono text-xs lg:h-[75vh]">
+              Add photo at public/projects/vebby-profile.jpg
             </div>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#FACC15] px-5 py-3 text-sm font-extrabold text-slate-900 shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-yellow-300"
-              >
-                Lihat Proyek Pilihan
-                <ArrowDownRight className="h-4 w-4" />
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20"
-              >
-                Hubungi Saya
-              </a>
-            </div>
-          </div>
-
-          {/* Right Visual Card (Photo + Floating Stack + Terminal) */}
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-sm rounded-3xl border border-white/20 bg-white/10 p-6 backdrop-blur-md shadow-2xl">
-              {/* Floating Badges */}
-              {floatingBadges.map((b) => (
-                <span
-                  key={b.label}
-                  className={`absolute ${b.pos} z-10 rounded-xl ${b.bg} px-3 py-1.5 font-mono text-xs font-bold shadow-lg border border-white/20`}
-                >
-                  {b.label}
-                </span>
-              ))}
-
-              {/* Profile Photo Circle */}
-              <div className="mx-auto mt-2 flex h-52 w-52 items-center justify-center overflow-hidden rounded-full border-4 border-white/30 bg-slate-800/70 shadow-inner">
-                {!imgError ? (
-                  <img
-                    src={profileData.profilePhoto}
-                    alt={profileData.name}
-                    onError={() => setImgError(true)}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex flex-col items-center justify-center px-4 text-center text-sky-200/80">
-                    <User className="h-12 w-12 mb-1.5 opacity-75" />
-                    <span className="text-xs font-semibold">
-                      Vebby Ardita Manalu
-                    </span>
-                    <span className="mt-1 font-mono text-[10px] text-sky-300/70">
-                      public/projects/vebby-profile.jpg
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              {/* Education Mini Card */}
-              <div className="mt-5 rounded-2xl border border-white/15 bg-slate-900/50 p-3.5 text-left">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-sky-300">
-                    {profileData.education.university}
-                  </span>
-                  <span className="rounded bg-[#FACC15]/20 px-2 py-0.5 font-mono text-[11px] font-bold text-[#FACC15]">
-                    IPK {profileData.education.gpa}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs text-slate-200">
-                  {profileData.education.degree} ({profileData.education.period}
-                  )
-                </p>
-              </div>
-
-              {/* Terminal Build Snippet from PDF */}
-              <div className="mt-3 rounded-xl border border-slate-700/80 bg-slate-950 p-3 font-mono text-xs shadow-inner">
-                <div className="mb-1.5 flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                  <span className="ml-auto flex items-center gap-1 text-[10px] text-slate-400">
-                    <Terminal className="h-3 w-3" /> build
-                  </span>
-                </div>
-                <p className="text-sky-300">$ build EcoSort --webgl</p>
-                <p className="text-emerald-400">✓ build complete</p>
-              </div>
-            </div>
-          </div>
+          )}
+          {floatingBadges.map((badge, i) => (
+            <span
+              key={badge.label}
+              className={`hero-float absolute ${badge.pos} rounded-xl bg-white px-3 py-1.5 font-mono text-xs font-bold text-[#541124] shadow-xl`}
+              style={{ animationDelay: `${i * 0.6}s` }}
+            >
+              {badge.label}
+            </span>
+          ))}
         </div>
       </div>
     </section>

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @media print {
@@ -11,5 +11,164 @@
   }
   body {
     background: white !important;
+  }
+}
+
+/* Animasi */
+html {
+  scroll-padding-top: 5rem;
+}
+#about {
+  scroll-margin-top: -5rem;
+}
+
+.hero-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px rgb(255 255 255 / 0.18);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes typing {
+  from {
+    width: 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: rise 0.9s ease both;
+  }
+  .hero-photo {
+    animation: rise 1.2s ease 0.2s both;
+  }
+  .hero-float {
+    animation: float 4s ease-in-out infinite;
+  }
+  .hero-type {
+    width: 23ch;
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typing 1.8s steps(23) 0.8s both;
+  }
+  .hero-done {
+    animation: appear 0.3s ease 2.7s both;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Garis timeline terisi saat digulir (browser yang mendukung) */
+.timeline-fill {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  @keyframes grow {
+    from {
+      height: 0;
+    }
+    to {
+      height: calc(100% - 1rem);
+    }
+  }
+  #experience {
+    view-timeline-name: --experience;
+  }
+  .timeline-fill {
+    display: block;
+    animation: grow linear both;
+    animation-timeline: --experience;
+    animation-range: entry 40% exit 40%;
+  }
+}
+
+/* Efek hover di bagian About */
+.hero-frame {
+  position: relative;
+  isolation: isolate;
+  transition: box-shadow 0.6s ease;
+}
+.hero-frame img {
+  transition: scale 0.8s ease;
+}
+.hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -70%;
+  width: 45%;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent);
+  pointer-events: none;
+}
+.hero-name {
+  width: fit-content;
+  transition:
+    letter-spacing 0.5s ease,
+    text-shadow 0.5s ease;
+}
+
+/* Kartu penghargaan */
+.award-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(90deg, #7a1f35, #e0607c, #111111, #7a1f35);
+  background-size: 300% 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+
+@keyframes flow {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+@media (hover: hover) {
+  .hero-portrait:hover .hero-frame {
+    box-shadow: 0 0 50px rgb(255 255 255 / 0.22);
+  }
+  .hero-portrait:hover img {
+    scale: 1.05;
+  }
+  .hero-portrait:hover .hero-frame::after {
+    left: 130%;
+    transition: left 1s ease;
+  }
+  .hero-name:hover {
+    letter-spacing: 0.02em;
+    text-shadow: 0 8px 30px rgb(255 255 255 / 0.35);
+  }
+  .award-card:hover {
+    box-shadow: 0 22px 45px rgb(122 31 53 / 0.25);
+  }
+  .award-card:hover::before {
+    transform: scaleX(1);
+    animation: flow 2.5s linear infinite;
   }
 }

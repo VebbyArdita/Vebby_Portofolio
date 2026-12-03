@@ -16,26 +16,30 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="bg-gradient-to-b from-[#184B64] to-[#113649] py-20 text-white"
+      onPointerMove={(e) => {
+        const box = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty("--x", `${e.clientX - box.left}px`);
+        e.currentTarget.style.setProperty("--y", `${e.clientY - box.top}px`);
+      }}
+      className="bg-[radial-gradient(420px_circle_at_var(--x,50%)_var(--y,0%),#8C2540,#3F0D19_60%,#160308)] py-20 text-white"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           {/* Left Copy */}
           <div className="lg:col-span-6 space-y-5">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#FACC15]">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-rose-200">
               Get In Touch
             </span>
             <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
               LET&apos;S WORK <br />
               TOGETHER.
             </h2>
-            <p className="max-w-md text-sm leading-relaxed text-sky-100/90 sm:text-base">
-              Terbuka untuk peluang kerja maupun kolaborasi di posisi{" "}
+            <p className="max-w-md text-sm leading-relaxed text-rose-100/90 sm:text-base">
+              Open to job opportunities and collaborations in{" "}
               <strong className="text-white">
-                IT, Web Development, dan Administrasi
+                IT, Web Development, and Administration
               </strong>
-              . Silakan hubungi langsung melalui WhatsApp, email, atau terhubung
-              di LinkedIn.
+              . Reach out via WhatsApp or email, or connect with me on LinkedIn.
             </p>
 
             <div className="pt-2">
@@ -43,7 +47,7 @@ export default function ContactSection() {
                 href={profileData.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl bg-[#FACC15] px-6 py-3.5 text-base font-extrabold text-slate-900 shadow-lg transition hover:-translate-y-0.5 hover:bg-yellow-300"
+                className="inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-base font-extrabold text-slate-900 shadow-lg transition hover:-translate-y-0.5 hover:bg-rose-100"
               >
                 Hire Me! (WhatsApp)
                 <ExternalLink className="h-4 w-4" />
@@ -71,7 +75,7 @@ export default function ContactSection() {
                 {/* Email */}
                 <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50 p-3.5">
                   <div className="flex items-center gap-3 overflow-hidden">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#7A1F35] text-white">
                       <Mail className="h-4 w-4" />
                     </div>
                     <div className="truncate">
@@ -89,10 +93,10 @@ export default function ContactSection() {
                   <button
                     onClick={handleCopyEmail}
                     className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600 transition hover:bg-slate-100 cursor-pointer"
-                    title="Salin Email"
+                    title="Copy Email"
                   >
                     {copied ? (
-                      <Check className="h-4 w-4 text-emerald-600" />
+                      <Check className="h-4 w-4 text-[#7A1F35]" />
                     ) : (
                       <Copy className="h-4 w-4" />
                     )}
@@ -104,14 +108,14 @@ export default function ContactSection() {
                   href={profileData.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50 p-3.5 transition hover:border-emerald-200 hover:bg-emerald-50/40"
+                  className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50 p-3.5 transition hover:border-rose-200 hover:bg-emerald-50/40"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#7A1F35] text-white">
                     <Phone className="h-4 w-4" />
                   </div>
                   <div>
                     <p className="text-[11px] font-semibold text-slate-400">
-                      WhatsApp / Telepon
+                      WhatsApp / Phone
                     </p>
                     <p className="text-sm font-bold text-slate-800">
                       {profileData.phone}
@@ -126,7 +130,7 @@ export default function ContactSection() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50 p-3.5 transition hover:border-blue-200 hover:bg-blue-50/40"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0A66C2] text-white font-bold text-sm">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#7A1F35] text-white font-bold text-sm">
                     in
                   </div>
                   <div>
@@ -141,12 +145,12 @@ export default function ContactSection() {
 
                 {/* Location */}
                 <div className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50 p-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-white">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#7A1F35] text-white">
                     <MapPin className="h-4 w-4" />
                   </div>
                   <div>
                     <p className="text-[11px] font-semibold text-slate-400">
-                      Domisili
+                      Location
                     </p>
                     <p className="text-sm font-bold text-slate-800">
                       {profileData.location}
