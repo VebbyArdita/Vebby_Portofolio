@@ -72,10 +72,10 @@ export const profileData = {
   location: "Medan, North Sumatra",
   phone: "+62 823 6186 7100",
   whatsappUrl: "https://wa.me/6282361867100",
-  email: "vebbyarditamanalu@gmail.com",
+  email: "vebbyardita@gmail.com",
   linkedinName: "Vebby Ardita Manalu",
   linkedinUrl: "https://www.linkedin.com/in/vebby-ardita-manalu-489a713aa",
-  profilePhoto: "/projects/vebby-profile.jpg",
+  profilePhoto: "/projects/vebby-cutout.webp",
   education: {
     university: "Universitas Sam Ratulangi",
     degree: "Bachelor of Information Systems",
@@ -118,6 +118,14 @@ export const experiences: ExperienceItem[] = [
   },
   {
     id: "himsifor",
+    photo: "/projects/exp-himsifor.jpg",
+    documents: [
+      {
+        title: "Treasurer Announcement",
+        note: "Official HIMSIFOR UNSRAT post announcing Vebby Manalu as Treasurer",
+        image: "/projects/proofs/himsifor-poster.jpg",
+      },
+    ],
     role: "General Treasurer",
     company: "Information Systems Student Association (HIMSIFOR)",
     period: "Feb 2025 - Mar 2026",
@@ -278,7 +286,8 @@ export const achievements: AchievementItem[] = [
     documents: [
       {
         title: "LIDM 2024",
-        note: "Campus delegate, 2024",
+        note: "Rector's Decree: university-level winner with SIPANCA (team RAMBUTAN), Educational Digital Technology Innovation division, April 2024 (other students' details hidden)",
+        image: "/projects/proofs/lidm.jpg",
       },
       {
         title: "GEMASTIK 2024",

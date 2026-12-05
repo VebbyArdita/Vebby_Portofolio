@@ -56,7 +56,7 @@ export default function ExperiencePhoto({
         onClick={() => setOpen(true)}
         className="no-print mx-auto mt-2 block cursor-pointer rounded-full bg-[#7A1F35] px-3 py-1 text-[11px] font-bold text-white"
       >
-        {documents ? "View Certificate" : "View Photo"}
+        {documents?.[0]?.title === "Certificate" ? "View Certificate" : "View Photo"}
       </button>
       {open && (
         <Modal title={caption} onClose={() => setOpen(false)}>

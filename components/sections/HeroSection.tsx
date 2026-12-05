@@ -91,18 +91,41 @@ export default function HeroSection() {
         {/* Foto */}
         <div className="hero-portrait relative flex justify-center self-end lg:col-span-5">
           {!imgError ? (
-            <div className="hero-frame w-full max-w-sm overflow-hidden rounded-t-full">
+            <div className="hero-frame flex w-full max-w-sm justify-center">
+              {/* Latar dekoratif: lengkungan, sorot cahaya, kilau, dan segel */}
+              <span aria-hidden="true" className="hero-arch-line" />
+              <span aria-hidden="true" className="hero-arch" />
+              <span aria-hidden="true" className="hero-halo" />
+              <span aria-hidden="true" className="hero-spark hero-spark-1" />
+              <span aria-hidden="true" className="hero-spark hero-spark-2" />
+              <span aria-hidden="true" className="hero-spark hero-spark-3" />
+              <svg aria-hidden="true" className="hero-seal" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="58" />
+                <path
+                  id="seal-path"
+                  fill="none"
+                  d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"
+                />
+                <text className="hero-seal-initials" x="60" y="69" textAnchor="middle">
+                  VA
+                </text>
+                <text className="hero-seal-ring">
+                  <textPath href="#seal-path" textLength="272">
+                    INFORMATION SYSTEMS • GRADUATE •
+                  </textPath>
+                </text>
+              </svg>
               <img
                 ref={imgRef}
                 src={profileData.profilePhoto}
                 alt={profileData.name}
                 onError={() => setImgError(true)}
-                className="hero-photo h-[60vh] w-full object-cover object-top lg:h-[75vh]"
+                className="hero-photo h-[55vh] w-full object-contain object-bottom lg:h-[69vh]"
               />
             </div>
           ) : (
-            <div className="hero-photo flex h-[60vh] w-full max-w-sm items-center justify-center rounded-t-full border border-white/20 bg-white/10 px-6 text-center font-mono text-xs lg:h-[75vh]">
-              Add photo at public/projects/vebby-profile.jpg
+            <div className="hero-photo flex h-[55vh] w-full max-w-sm items-center justify-center rounded-t-full border border-white/20 bg-white/10 px-6 text-center font-mono text-xs lg:h-[69vh]">
+              Add photo at public/projects/vebby-cutout.webp
             </div>
           )}
           {floatingBadges.map((badge, i) => (
